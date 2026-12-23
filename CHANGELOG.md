@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+## v6.12.0 2026-12-23
+
+* Replace `distutils.dir_util.copy_tree` (removed from the stdlib in Python 3.12) with `shutil.copytree`
+* Pin `MarkupSafe` below 3 to fix CKAN 2.11 icon rendering
+* Prevents `ckanext-harvest` consumer timeouts with Redis
+
 ## v6.11.0 2026-11-05
 
 * Adds support for CKAN 2.11

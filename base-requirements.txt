@@ -1,6 +1,12 @@
 Jinja2>=2.6
+# CKAN 2.11 link_to() escapes icon markup with MarkupSafe >= 3.
+# Fixed in CKAN 2.12 (https://github.com/ckan/ckan/pull/9297); remove pin after backport.
+MarkupSafe<3
 jsonschema
 requests>=2.7
 ckanapi>=4
 strict-rfc3339
-redis
+# redis-py >=8 defaults ``socket_timeout`` to 5 seconds; earlier versions had no timeout by default.
+# Issue: https://github.com/ckan/ckanext-harvest/issues/581
+# PR: https://github.com/ckan/ckanext-harvest/pull/582.
+redis<8

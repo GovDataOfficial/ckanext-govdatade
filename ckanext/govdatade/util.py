@@ -4,9 +4,9 @@ Util methods
 import json
 import logging
 import os
+import shutil
 from collections import defaultdict
 from datetime import datetime
-import distutils.dir_util
 from math import ceil
 
 import ckanapi
@@ -185,7 +185,7 @@ def copy_report_vendor_files():
     )
     vendor_dir = os.path.abspath(vendor_dir)
 
-    distutils.dir_util.copy_tree(vendor_dir, target_dir, update=1)
+    shutil.copytree(vendor_dir, target_dir, dirs_exist_ok=True)
 
 
 def copy_report_asset_files():
@@ -206,7 +206,7 @@ def copy_report_asset_files():
     )
     vendor_dir = os.path.abspath(vendor_dir)
 
-    distutils.dir_util.copy_tree(vendor_dir, target_dir, update=1)
+    shutil.copytree(vendor_dir, target_dir, dirs_exist_ok=True)
 
 
 def is_valid(source):

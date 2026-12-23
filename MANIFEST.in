@@ -1,3 +1,5 @@
 include README.md
-recursive-include ckanext/govdatade/report_assets *
-recursive-include ckanext/govdatade/mail_assets *
+include CHANGELOG
+include LICENSE
+include *.txt
+recursive-include ckanext/govdatade *.py
